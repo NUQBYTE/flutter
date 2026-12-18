@@ -1075,10 +1075,9 @@ abstract class FlutterCommand extends Command<void> {
       help:
           'Output a Chrome Trace Event Format JSON file for build '
           'profiling. The resulting file can be viewed at '
-          'https://ui.perfetto.dev. Shorebird-specific; named to avoid '
-          'colliding with any future upstream trace option.',
+          'https://ui.perfetto.dev.',
       hide: hide,
-      valueHelp: 'path/to/shorebird-trace.json',
+      valueHelp: 'path/to/build-trace.json',
     );
   }
 

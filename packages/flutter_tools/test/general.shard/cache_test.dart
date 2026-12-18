@@ -379,6 +379,50 @@ void main() {
       expect(logger.statusText, isEmpty);
     });
 
+    testWithoutContext('Kiwi artifact hosts do not print the override warning', () async {
+      for (final baseUrl in <String>[
+        'https://kiwistudio.app',
+        'https://artifacts.kiwistudio.app',
+        'https://artifacts.kiwistudio.app/mirror',
+      ]) {
+        final logger = BufferLogger.test();
+        final cache = Cache.test(
+          platform: FakePlatform(
+            environment: <String, String>{'FLUTTER_STORAGE_BASE_URL': baseUrl},
+          ),
+          processManager: FakeProcessManager.any(),
+          logger: logger,
+        );
+
+        expect(cache.storageBaseUrl, baseUrl);
+        expect(logger.warningText, isEmpty, reason: baseUrl);
+      }
+    });
+
+    testWithoutContext('look-alike or plain-http hosts still print the override warning', () async {
+      for (final baseUrl in <String>[
+        'https://kiwistudio.app.example.com',
+        'https://evilkiwistudio.app',
+        'http://artifacts.kiwistudio.app',
+      ]) {
+        final logger = BufferLogger.test();
+        final cache = Cache.test(
+          platform: FakePlatform(
+            environment: <String, String>{'FLUTTER_STORAGE_BASE_URL': baseUrl},
+          ),
+          processManager: FakeProcessManager.any(),
+          logger: logger,
+        );
+
+        expect(cache.storageBaseUrl, baseUrl);
+        expect(
+          logger.warningText,
+          contains('Flutter assets will be downloaded from $baseUrl'),
+          reason: baseUrl,
+        );
+      }
+    });
+
     testWithoutContext('a non-empty realm is included in the storage url', () async {
       final fileSystem = MemoryFileSystem.test();
       final Directory cacheDir = fileSystem.currentDirectory

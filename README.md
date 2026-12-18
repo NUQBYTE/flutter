@@ -1,3 +1,23 @@
+# Kiwi Flutter
+
+The Flutter SDK used by [Kiwi Studio](https://kiwistudio.app) to build apps
+that receive over-the-air updates.
+
+You don't need to clone this repository: the `kiwi` CLI downloads and manages
+the right revision for you.
+
+* [Get started with Kiwi](https://kiwistudio.app/docs)
+* Support: support@kiwistudio.app
+
+Kiwi Flutter is based on [Flutter](https://github.com/flutter/flutter), by the
+Flutter Authors, and on the code-push fork at
+[shorebirdtech/flutter](https://github.com/shorebirdtech/flutter). Their
+licenses still apply: see [LICENSE](LICENSE) and the license files throughout
+this repository. Kiwi Studio is not affiliated with or endorsed by Google or
+Shorebird.
+
+---
+
 <a href="https://flutter.dev/">
   <h1 align="center">
     <picture>

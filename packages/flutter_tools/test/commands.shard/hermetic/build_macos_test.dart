@@ -566,7 +566,7 @@ STDERR STUFF
       expect(traceFile, exists);
       expect(traceFile.readAsStringSync(), contains('"flutter build macos"'));
       expect(traceFile.readAsStringSync(), contains('"xcode build"'));
-      expect(testLogger.statusText, contains('Shorebird build trace written to build/trace.json'));
+      expect(testLogger.statusText, contains('Build trace written to build/trace.json'));
       // The session's temp xcresult directory is cleaned up.
       expect(
         fileSystem.systemTempDirectory.listSync().where(

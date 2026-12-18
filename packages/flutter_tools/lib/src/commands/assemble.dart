@@ -121,8 +121,8 @@ class AssembleCommand extends FlutterCommand {
     argParser.addOption(
       'shorebird-trace-file',
       help:
-          'Output a Shorebird build trace in Chrome Trace Event Format '
-          'JSON. Shorebird-specific; used by the build-trace plumbing in '
+          'Output a build trace in Chrome Trace Event Format '
+          'JSON. Used by the build-trace plumbing in '
           'gradle.dart / mac.dart to collect flutter-assemble timings.',
     );
     argParser.addMultiOption(

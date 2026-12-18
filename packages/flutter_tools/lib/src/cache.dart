@@ -41,6 +41,21 @@ import 'convert.dart';
 import 'features.dart';
 
 const kShorebirdStorageUrl = 'https://download.shorebird.dev';
+
+/// Whether [url] is one of Kiwi's own artifact hosts (`kiwistudio.app` or a
+/// subdomain of it, over https).
+///
+/// The `kiwi` CLI always sets `FLUTTER_STORAGE_BASE_URL`, so the override
+/// warning would otherwise show on every build. Only the warning is skipped:
+/// the URL is still validated and the engine realm is still applied.
+bool isKiwiStorageUrl(String url) {
+  final Uri? uri = Uri.tryParse(url);
+  if (uri == null || uri.scheme != 'https') {
+    return false;
+  }
+  return uri.host == 'kiwistudio.app' || uri.host.endsWith('.kiwistudio.app');
+}
+
 const kFlutterRootEnvironmentVariableName =
     'FLUTTER_ROOT'; // should point to //flutter/ (root of flutter/flutter repo)
 const kFlutterEngineEnvironmentVariableName =
@@ -558,7 +573,9 @@ class Cache {
     } on FormatException catch (err) {
       throwToolExit('"$kFlutterStorageBaseUrl" contains an invalid URL:\n$err');
     }
-    _maybeWarnAboutStorageOverride(overrideUrl);
+    if (!isKiwiStorageUrl(overrideUrl)) {
+      _maybeWarnAboutStorageOverride(overrideUrl);
+    }
     return overrideUrl;
   }
 
